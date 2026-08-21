@@ -422,12 +422,29 @@
     .timeline-row.completed .timeline-node-col::after {
         background: #2ed573;
     }
-    .timeline-row.latest .timeline-node {
+    .timeline-row.latest:not(.partial) .timeline-node {
+        background: #1dbf73;
+        border-color: #1dbf73;
+        box-shadow: 0 0 0 4px rgba(29, 191, 115, 0.22);
+        width: 20px;
+        height: 20px;
+    }
+    .timeline-row.latest.partial .timeline-node {
         background: #dd111e;
         border-color: #dd111e;
+        box-shadow: 0 0 0 4px rgba(221, 17, 30, 0.18);
+        width: 20px;
+        height: 20px;
     }
     .timeline-row.latest .timeline-node-col::after {
+        background: #c8f0d8;
+    }
+    .timeline-row.latest.partial .timeline-node-col::after {
         background: #ffd4d7;
+    }
+    .timeline-row.completed:not(.latest) .timeline-node {
+        opacity: 0.72;
+        transform: scale(0.92);
     }
     .timeline-node {
         width: 18px;
@@ -547,11 +564,27 @@
     font-size: 12px;
 }
    .timeline-status{
-    color:#DD111E;
+    color:#1dbf73;
     font-weight:700;
 }
 
 .timeline-row.completed .timeline-status{
+    color:#1e9e56;
+}
+
+.timeline-row.completed:not(.latest) .timeline-status{
+    color:#3cb371;
+    font-weight: 600;
+}
+
+.timeline-row.latest .timeline-status{
+    color:#15803d;
+    font-size: 1.02em;
+}
+
+.timeline-row.partial .timeline-status,
+.timeline-row.completed.partial .timeline-status,
+.timeline-row.latest.partial .timeline-status{
     color:#DD111E;
 }
 
@@ -1145,6 +1178,8 @@ var isFullDelivery =
                     var event = history[i];
                     var statusId = parseInt(event.status_id);
                     var isLatest = (i === history.length - 1);
+                    var evtIsPartial = event.is_partial === true;
+                    var evtIsFull = event.is_full === true;
                     var rowClass = 'completed' + (isLatest ? ' latest' : '');
                     var nodeClass = 'completed';
 
@@ -1160,8 +1195,6 @@ var isFullDelivery =
                             ? parseInt(event.pending_packages) : null;
                         var evtTotal = (typeof event.total_packages !== 'undefined' && event.total_packages !== null)
                             ? parseInt(event.total_packages) : totalPackages;
-                        var evtIsPartial = event.is_partial === true;
-                        var evtIsFull = event.is_full === true;
 
                         if (!evtIsPartial && !evtIsFull && evtDelivered !== null) {
                             evtIsPartial = evtPending !== null && evtPending > 0 && evtDelivered < evtTotal;
@@ -1179,6 +1212,10 @@ var isFullDelivery =
                             var fullTotal = evtTotal || totalPackages;
                             displayTitle = 'Fully Delivered - ' + fullTotal + '/' + fullTotal + ' Packages';
                         }
+                    }
+
+                    if (evtIsPartial || String(displayTitle).toLowerCase().indexOf('partial delivery') !== -1) {
+                        rowClass += ' partial';
                     }
 
                     timelineHtml +=
