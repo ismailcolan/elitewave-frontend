@@ -1,0 +1,47 @@
+<?php
+
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PagesController;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Mail;
+
+// Home routes
+Route::get('/', [HomeController::class, 'index'])->name('index');
+Route::get('/index-{variation}', [HomeController::class, 'indexVariation'])->name('index.variation');
+Route::get('/demo-landing', [HomeController::class, 'demoLanding'])->name('demo-landing');
+
+// Tracking routes
+Route::get('/track-shipment', [App\Http\Controllers\TrackingController::class, 'showTrackingPage'])->name('tracking.page');
+Route::post('/track', [App\Http\Controllers\TrackingController::class, 'track'])->name('track');
+Route::post('/track/rate', [App\Http\Controllers\TrackingController::class, 'saveRating'])->name('track.rate');
+
+// Pages routes
+Route::get('/{page}', [PagesController::class, 'show'])->name('page.show');
+Route::get('/{page}/{variation}', [PagesController::class, 'showVariation'])->name('page.variation');
+
+// Contact form route (handles both GET and POST)
+Route::match(['get', 'post'], '/contact', [PagesController::class, 'contact'])->name('contact');
+
+// Newsletter form route (handles POST)
+Route::post('/newsletter', [PagesController::class, 'newsletter'])->name('newsletter');
+Route::post('/quote-request', [PagesController::class, 'quoteSubmit'])->name('quote.submit');
+
+// 404 route
+Route::get('/404', [PagesController::class, 'notFound'])->name('404');
+
+// Fallback route for invalid URLs
+Route::fallback([PagesController::class, 'notFound']);
+
+
+Route::get('/test-mail', function () {
+
+    Mail::raw('SMTP is working!', function ($message) {
+
+        $message->to('info@elitewave360.in')
+                ->subject('Laravel SMTP Test');
+
+    });
+
+    return 'Mail Sent';
+
+});

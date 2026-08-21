@@ -1,0 +1,308 @@
+@extends('layouts.layout5')
+@php
+    $title = 'Blog List Left Sidebar';
+    $subtitle = 'Our blog';
+@endphp
+@section('title', 'Blog List Left || Elite Wave 360 || Professional Transportation & Logistics')
+@section('content')
+
+        <section class="blog-page blog-page--sidebar section-space">
+            <div class="container">
+                <div class="row gutter-y-60">
+                    <div class="col-xl-4 col-lg-5">
+                        <div class="sidebar">
+                            <aside class="widget-area">
+                                <div class="sidebar__form sidebar__single wow fadeInLeft" data-wow-duration="1500ms">
+                                    <form action="#" class="sidebar__search">
+                                        <input type="text" placeholder="Type Here" />
+                                        <button type="submit" aria-label="search submit" class="sidebar__search__icon">
+                                            <i class="icon-search"></i>
+                                        </button>
+                                    </form><!-- /.sidebar__search -->
+                                </div><!-- /.sidebar__form sidebar__single -->
+                                <div class="sidebar__posts-wrapper sidebar__single wow fadeInLeft" data-wow-duration="1500ms">
+                                    <h4 class="sidebar__posts-title sidebar__title">Latest Post</h4><!-- /.sidebar__title -->
+                                    <ul class="sidebar__posts list-unstyled">
+                                        <li class="sidebar__posts__item">
+                                            <div class="sidebar__posts__image">
+                                                <img src="{{ asset("/assets/images/blog/blog-lp-1-1.jpg") }}" alt="latest post">
+                                            </div><!-- /.sidebar__posts__image -->
+                                            <div class="sidebar__posts__content">
+                                                <div class="sidebar__posts__meta">
+                                                    <span class="sidebar__posts__meta__icon">
+                                                        <i class="icon-clock-2"></i>
+                                                    </span><!-- /.sidebar__posts__meta__icon -->
+                                                    Agu 10, 2023
+                                                </div><!-- /.sidebar__posts__date -->
+                                                <h4 class="sidebar__posts__title"><a href="{{ url("blog-details-right") }}">Journeys are Best Measured
+                                                        with Friends</a></h4><!-- /.sidebar__posts__title -->
+                                            </div><!-- /.sidebar__posts__content -->
+                                        </li>
+                                        <li class="sidebar__posts__item">
+                                            <div class="sidebar__posts__image">
+                                                <img src="{{ asset("/assets/images/blog/blog-lp-1-2.jpg") }}" alt="latest post">
+                                            </div><!-- /.sidebar__posts__image -->
+                                            <div class="sidebar__posts__content">
+                                                <div class="sidebar__posts__meta">
+                                                    <span class="sidebar__posts__meta__icon">
+                                                        <i class="icon-clock-2"></i>
+                                                    </span><!-- /.sidebar__posts__meta__icon -->
+                                                    Jan 15, 2024
+                                                </div><!-- /.sidebar__posts__date -->
+                                                <h4 class="sidebar__posts__title"><a href="{{ url("blog-details-right") }}">Those Options Are Already
+                                                        Baked</a></h4><!-- /.sidebar__posts__title -->
+                                            </div><!-- /.sidebar__posts__content -->
+                                        </li>
+                                        <li class="sidebar__posts__item">
+                                            <div class="sidebar__posts__image">
+                                                <img src="{{ asset("/assets/images/blog/blog-lp-1-3.jpg") }}" alt="latest post">
+                                            </div><!-- /.sidebar__posts__image -->
+                                            <div class="sidebar__posts__content">
+                                                <div class="sidebar__posts__meta">
+                                                    <span class="sidebar__posts__meta__icon">
+                                                        <i class="icon-clock-2"></i>
+                                                    </span><!-- /.sidebar__posts__meta__icon -->
+                                                    Jan 10, 2024
+                                                </div><!-- /.sidebar__posts__date -->
+                                                <h4 class="sidebar__posts__title"><a href="{{ url("blog-details-right") }}">Spinning Our Wheels Product
+                                                        Market</a></h4><!-- /.sidebar__posts__title -->
+                                            </div><!-- /.sidebar__posts__content -->
+                                        </li>
+                                    </ul><!-- /.sidebar__posts list-unstyled -->
+                                </div><!-- /.sidebar__posts-wrapper sidebar__single -->
+                                <div class="sidebar__categories-wrapper sidebar__single wow fadeInLeft" data-wow-duration="1500ms">
+                                    <h4 class="sidebar__categories-title sidebar__title">Categories</h4><!-- /.sidebar__title -->
+                                    <ul class="sidebar__categories list-unstyled">
+                                        <li>
+                                            <a href="{{ url("blog-details-right") }}">
+                                                <span class="sidebar__categories__icon">
+                                                    <i class="icon-right-arrow"></i>
+                                                </span>
+                                                Logistic
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ url("blog-details-right") }}">
+                                                <span class="sidebar__categories__icon">
+                                                    <i class="icon-right-arrow"></i>
+                                                </span>
+                                                Warehouse
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ url("blog-details-right") }}">
+                                                <span class="sidebar__categories__icon">
+                                                    <i class="icon-right-arrow"></i>
+                                                </span>
+                                                Freight
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ url("blog-details-right") }}">
+                                                <span class="sidebar__categories__icon">
+                                                    <i class="icon-right-arrow"></i>
+                                                </span>
+                                                Port Operations
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ url("blog-details-right") }}">
+                                                <span class="sidebar__categories__icon">
+                                                    <i class="icon-right-arrow"></i>
+                                                </span>
+                                                Solution
+                                            </a>
+                                        </li>
+                                    </ul><!-- /.sidebar__categories list-unstyled -->
+                                </div><!-- /.sidebar__categories-wrapper sidebar__single -->
+                                <div class="sidebar__tags-wrapper sidebar__single wow fadeInLeft" data-wow-duration="1500ms">
+                                    <h4 class="sidebar__tags-title sidebar__title">Tags</h4><!-- /.sidebar__title -->
+                                    <div class="sidebar__tags">
+                                        <a href="{{ url("blog-details-right") }}" class="transwide-btn">
+                                            <span class="transwide-btn__text transwide-btn__text--1">Logistic</span>
+                                            <span class="transwide-btn__text transwide-btn__text--2">Logistic</span>
+                                        </a>
+                                        <a href="{{ url("blog-details-right") }}" class="transwide-btn">
+                                            <span class="transwide-btn__text transwide-btn__text--1">Warehouse</span>
+                                            <span class="transwide-btn__text transwide-btn__text--2">Warehouse</span>
+                                        </a>
+                                        <a href="{{ url("blog-details-right") }}" class="transwide-btn">
+                                            <span class="transwide-btn__text transwide-btn__text--1">Solution</span>
+                                            <span class="transwide-btn__text transwide-btn__text--2">Solution</span>
+                                        </a>
+                                        <a href="{{ url("blog-details-right") }}" class="transwide-btn">
+                                            <span class="transwide-btn__text transwide-btn__text--1">Freight</span>
+                                            <span class="transwide-btn__text transwide-btn__text--2">Freight</span>
+                                        </a>
+                                        <a href="{{ url("blog-details-right") }}" class="transwide-btn">
+                                            <span class="transwide-btn__text transwide-btn__text--1">Transport</span>
+                                            <span class="transwide-btn__text transwide-btn__text--2">Transport</span>
+                                        </a>
+                                    </div><!-- /.sidebar__tags -->
+                                </div><!-- /.sidebar__tags-wrapper sidebar__single -->
+                                <div class="sidebar__comments-wrapper sidebar__single wow fadeInLeft" data-wow-duration="1500ms">
+                                    <h4 class="sidebar__title">Comments</h4><!-- /.sidebar__title -->
+                                    <ul class="sidebar__comments list-unstyled">
+                                        <li>
+                                            <span class="sidebar__comments__icon">
+                                                <i class="icon-bubble-chat"></i>
+                                            </span><!-- /.sidebar__comments__icon -->
+                                            <h6 class="sidebar__comments__title"><a href="{{ url("blog-details-right") }}">There are maniey free good
+                                                    variations lorem ispum is available</a></h6><!-- /.sidebar__comments__title -->
+                                        </li>
+                                        <li>
+                                            <span class="sidebar__comments__icon">
+                                                <i class="icon-bubble-chat"></i>
+                                            </span><!-- /.sidebar__comments__icon -->
+                                            <h6 class="sidebar__comments__title"><a href="{{ url("blog-details-right") }}">I need to pee and then go to
+                                                    another meeting we just need</a></h6><!-- /.sidebar__comments__title -->
+                                        </li>
+                                        <li>
+                                            <span class="sidebar__comments__icon">
+                                                <i class="icon-bubble-chat"></i>
+                                            </span><!-- /.sidebar__comments__icon -->
+                                            <h6 class="sidebar__comments__title"><a href="{{ url("blog-details-right") }}">A tentative event rundown is
+                                                    attached for your reference</a></h6><!-- /.sidebar__comments__title -->
+                                        </li>
+                                        <li>
+                                            <span class="sidebar__comments__icon">
+                                                <i class="icon-bubble-chat"></i>
+                                            </span><!-- /.sidebar__comments__icon -->
+                                            <h6 class="sidebar__comments__title"><a href="{{ url("blog-details-right") }}">Neque porro est qui dolorem
+                                                    ipsum quia quaed inventor</a></h6><!-- /.sidebar__comments__title -->
+                                        </li>
+                                    </ul><!-- /.sidebar__comments list-unstyled -->
+                                </div><!-- /.sidebar__comments-wrapper sidebar__single -->
+                            </aside><!-- /.widget-area -->
+                        </div><!-- /.sidebar -->
+                    </div><!-- /.col-xl-4 col-lg-5 -->
+                    <div class="col-xl-8 col-lg-7">
+                        <div class="row gutter-y-40">
+                            <div class="col-md-12">
+                                <div class="blog-card-five wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='00ms'>
+                                    <div class="blog-card-five__image">
+                                        <img src="{{ asset("/assets/images/blog/blog-l-1-1.jpg") }}" alt="10 Simple Practices that Will Help You Get 1%">
+                                        <a href="{{ url("blog-details-right") }}" class="blog-card-five__image__link"><span class="sr-only">10 Simple Practices that Will Help You Get 1%</span></a>
+                                    </div><!-- /.blog-card-five__image -->
+                                    <div class="blog-card-five__content">
+                                        <ul class="blog-card-five__meta list-unstyled">
+                                            <li>
+                                                <a href="{{ url("#") }}">
+                                                    <span class="blog-card-five__meta__icon"><i class="icon-user-2"></i></span>
+                                                    By Admin
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ url("#") }}">
+                                                    <span class="blog-card-five__meta__icon"><i class="icon-bubble-chat"></i></span>
+                                                    2 Comment
+                                                </a>
+                                            </li>
+                                        </ul><!-- /.blog-card-five__meta -->
+                                        <h3 class="blog-card-five__title">
+                                            <a href="{{ url("blog-details-right") }}">10 Simple Practices that Will Help You Get 1%</a>
+                                        </h3><!-- /.blog-card-five__title -->
+                                        <p class="blog-card-five__text">There are many variations of passages of lorem Ipsum available, but the majority have suffered alteradution in some form by injected humour, or randomised words which don't look even slightly believable. If you are going there are many variations of passages of lorem Ipsum available.</p><!-- /.blog-card-five__text -->
+                                        <a href="{{ url("blog-details-right") }}" class="blog-card-five__btn">
+                                            <span class="blog-card-five__btn__icon"><i class="icon-right-arrow"></i></span>
+                                        </a><!-- /.blog-card-five__btn -->
+                                    </div><!-- /.blog-card-five__content -->
+                                </div><!-- /.blog-card-five -->
+                            </div><!-- /.col-md-12 -->
+                            <div class="col-md-12">
+                                <div class="blog-card-five wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='00ms'>
+                                    <div class="blog-card-five__image">
+                                        <img src="{{ asset("/assets/images/blog/blog-l-1-2.jpg") }}" alt="We Need to Leverage Our Synergies We've.">
+                                        <a href="{{ url("blog-details-right") }}" class="blog-card-five__image__link"><span class="sr-only">We Need to Leverage Our Synergies We've.</span></a>
+                                    </div><!-- /.blog-card-five__image -->
+                                    <div class="blog-card-five__content">
+                                        <ul class="blog-card-five__meta list-unstyled">
+                                            <li>
+                                                <a href="{{ url("#") }}">
+                                                    <span class="blog-card-five__meta__icon"><i class="icon-user-2"></i></span>
+                                                    By Admin
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ url("#") }}">
+                                                    <span class="blog-card-five__meta__icon"><i class="icon-bubble-chat"></i></span>
+                                                    2 Comment
+                                                </a>
+                                            </li>
+                                        </ul><!-- /.blog-card-five__meta -->
+                                        <h3 class="blog-card-five__title">
+                                            <a href="{{ url("blog-details-right") }}">We Need to Leverage Our Synergies We've.</a>
+                                        </h3><!-- /.blog-card-five__title -->
+                                        <p class="blog-card-five__text">We are a non-profit organization. Can you please change the color theme of the website to pink and purple? make the logo a bit smaller because the logo is too big can you link the icons to my social media accounts? oh and please put pictures of cats everywhere.</p><!-- /.blog-card-five__text -->
+                                        <a href="{{ url("blog-details-right") }}" class="blog-card-five__btn">
+                                            <span class="blog-card-five__btn__icon"><i class="icon-right-arrow"></i></span>
+                                        </a><!-- /.blog-card-five__btn -->
+                                    </div><!-- /.blog-card-five__content -->
+                                </div><!-- /.blog-card-five -->
+                            </div><!-- /.col-md-12 -->
+                            <div class="col-md-12">
+                                <div class="blog-card-five wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='00ms'>
+                                    <div class="blog-card-five__image">
+                                        <img src="{{ asset("/assets/images/blog/blog-l-1-3.jpg") }}" alt="We Should Leverage Existing Asserts That Ladder.">
+                                        <a href="{{ url("blog-details-right") }}" class="blog-card-five__image__link"><span class="sr-only">We Should Leverage Existing Asserts That Ladder.</span></a>
+                                    </div><!-- /.blog-card-five__image -->
+                                    <div class="blog-card-five__content">
+                                        <ul class="blog-card-five__meta list-unstyled">
+                                            <li>
+                                                <a href="{{ url("#") }}">
+                                                    <span class="blog-card-five__meta__icon"><i class="icon-user-2"></i></span>
+                                                    By Admin
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ url("#") }}">
+                                                    <span class="blog-card-five__meta__icon"><i class="icon-bubble-chat"></i></span>
+                                                    2 Comment
+                                                </a>
+                                            </li>
+                                        </ul><!-- /.blog-card-five__meta -->
+                                        <h3 class="blog-card-five__title">
+                                            <a href="{{ url("blog-details-right") }}">We Should Leverage Existing Asserts That Ladder.</a>
+                                        </h3><!-- /.blog-card-five__title -->
+                                        <p class="blog-card-five__text">I have an awesome idea for a startup, i need you to build it for me, nor can you use a high definition screenshot im not sure, try something else, and can you please change the color theme of the website to pink and purple? make the logo a bit smaller.</p><!-- /.blog-card-five__text -->
+                                        <a href="{{ url("blog-details-right") }}" class="blog-card-five__btn">
+                                            <span class="blog-card-five__btn__icon"><i class="icon-right-arrow"></i></span>
+                                        </a><!-- /.blog-card-five__btn -->
+                                    </div><!-- /.blog-card-five__content -->
+                                </div><!-- /.blog-card-five -->
+                            </div><!-- /.col-md-12 -->
+                            <div class="col-12">
+                                <ul class="post-pagination wow fadeInUp" data-wow-duration="1500ms">
+                                    <li>
+                                        <a href="{{ url("#") }}">
+                                            <span class="post-pagination__icon">
+                                                <i class="fas fa-chevron-left"></i>
+                                            </span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{{ url("#") }}">01</a>
+                                    </li>
+                                    <li>
+                                        <a href="{{ url("#") }}">02</a>
+                                    </li>
+                                    <li class="active">
+                                        <a href="{{ url("#") }}">
+                                            <span class="post-pagination__icon post-pagination__icon--right">
+                                                <i class="fas fa-chevron-right"></i>
+                                            </span>
+                                        </a>
+                                    </li>
+                                </ul><!-- /.post-pagination -->
+                            </div><!-- /.col-12 -->
+                        </div><!-- /.row -->
+                    </div><!-- /.col-xl-8 col-lg-7 -->
+                </div><!-- /.row -->
+            </div><!-- /.container -->
+        </section>
+
+    <x-footer />
+    <x-mobileMenu />
+    <x-searchPopup />
+    <x-scroll-to-top />
+@endsection
