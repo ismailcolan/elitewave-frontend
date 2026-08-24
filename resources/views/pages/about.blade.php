@@ -614,7 +614,7 @@
                                     <img src="{{ asset("/assets/images/testimonials/testimonial-4-1.jpg") }}" alt="Imran Khan">
                                 </div>
                                 <div class="testimonials-two__thumb__item testimonials-two__thumb__item--2 owl-dot">
-                                    <img src="{{ asset("/assets/images/testimonials/testimonial-4-2.jpg") }}" alt="Sharique">
+                                    <img src="{{ asset("/assets/images/testimonials/testimonial-4-4.png") }}" alt="Sharique">
                                 </div>
                                 <div class="testimonials-two__thumb__item testimonials-two__thumb__item--3 owl-dot">
                                     <img src="{{ asset("/assets/images/testimonials/testimonial-thumb-2-3.png") }}" alt="David Cooper">

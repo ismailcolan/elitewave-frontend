@@ -920,7 +920,7 @@
                                                 <div class="testimonial-card__info">
                                                     <div class="testimonial-card__info__inner">
                                                         <div class="testimonial-card__image">
-                                                            <img src="{{ asset("/assets/images/testimonials/testimonial-4-1.jpg") }}" alt="Imran Khan Jee" width="100" height="120">
+                                                            <img src="{{ asset("/assets/images/testimonials/testimonial-4-1.jpg") }}" alt="Imran Khan Jee" width="100" height="100">
                                                         </div><!-- /.testimonial-card__image -->
                                                         <div class="testimonial-card__identity">
                                                             <h5 class="testimonial-card__name">Imran Khan</h5>
@@ -949,7 +949,7 @@
                                                 <div class="testimonial-card__info">
                                                     <div class="testimonial-card__info__inner">
                                                         <div class="testimonial-card__image">
-                                                            <img src="{{ asset("/assets/images/testimonials/testimonial-4-2.jpg") }}" alt="Sharique" width="100" height="120">
+                                                            <img src="{{ asset("/assets/images/testimonials/testimonial-4-4.png") }}" alt="Sharique">
                                                         </div><!-- /.testimonial-card__image -->
                                                         <div class="testimonial-card__identity">
                                                             <h5 class="testimonial-card__name">Sharique</h5>
