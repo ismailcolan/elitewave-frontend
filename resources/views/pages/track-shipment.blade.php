@@ -977,9 +977,29 @@ var isFullDelivery =
             var ts = new Date(d[2] + '-' + d[1] + '-' + d[0] + 'T' + t).getTime();
             return isNaN(ts) ? 0 : ts;
         }
-        history.sort(function(a, b) {
-            return historyTimestamp(a) - historyTimestamp(b);
-        });
+
+        function attachHistoryTimestamps(list) {
+            for (var ti = 0; ti < list.length; ti++) {
+                list[ti].ts = historyTimestamp(list[ti]);
+            }
+        }
+
+        // Same as admin ew_tracking_timeline_sort(): newest journey step on top.
+        function sortTrackingHistoryNewestFirst(list) {
+            list.sort(function(a, b) {
+                var sa = parseInt(a.status_id) || 0;
+                var sb = parseInt(b.status_id) || 0;
+                if (sa !== sb) {
+                    return sb - sa;
+                }
+                var ta = parseInt(a.ts) || historyTimestamp(a);
+                var tb = parseInt(b.ts) || historyTimestamp(b);
+                if (ta !== tb) {
+                    return tb - ta;
+                }
+                return (parseInt(b.sheet_id) || 0) - (parseInt(a.sheet_id) || 0);
+            });
+        }
 
         history.unshift({
             status_id: 1,
@@ -989,8 +1009,12 @@ var isFullDelivery =
             time: details.booking_time || '',
             details: bookedMessage,
             origin: details.origin,
-            destination: details.destination
+            destination: details.destination,
+            sheet_id: 0
         });
+
+        attachHistoryTimestamps(history);
+        sortTrackingHistoryNewestFirst(history);
 
             
 
@@ -1005,8 +1029,10 @@ var isFullDelivery =
             for (var hi = 0; hi < history.length; hi++) {
                 if (parseInt(history[hi].status_id) === 8) {
                     isDelivered = true;
-                    deliveredDate = history[hi].date || null;
-                    deliveredIndex = hi;
+                    if (deliveredIndex < 0 || (parseInt(history[hi].ts) || 0) >= (parseInt(history[deliveredIndex].ts) || 0)) {
+                        deliveredDate = history[hi].date || null;
+                        deliveredIndex = hi;
+                    }
                 }
             }
             if (isDelivered) {
@@ -1020,7 +1046,7 @@ var isFullDelivery =
             var latestDate = '-';
             var latestTime = '';
             if (history.length > 0) {
-                var latestEvent = history[history.length - 1];
+                var latestEvent = history[0];
                 latestDate = latestEvent.date || '-';
                 latestTime = latestEvent.time || '';
             }
@@ -1177,7 +1203,7 @@ var isFullDelivery =
                 for (var i = 0; i < history.length; i++) {
                     var event = history[i];
                     var statusId = parseInt(event.status_id);
-                    var isLatest = (i === history.length - 1);
+                    var isLatest = (i === 0);
                     var evtIsPartial = event.is_partial === true;
                     var evtIsFull = event.is_full === true;
                     var rowClass = 'completed' + (isLatest ? ' latest' : '');
@@ -1232,7 +1258,7 @@ var isFullDelivery =
                 }
 
                 if (currentStatusId === 1) {
-                    timelineHtml +=
+                    var pendingRowHtml =
                     '<div class="timeline-row pending">'+
                         '<div class="timeline-node-col">'+
                             '<div class="timeline-node pending"></div>'+
@@ -1245,6 +1271,7 @@ var isFullDelivery =
                             '</p>'+
                         '</div>'+
                     '</div>';
+                    timelineHtml = pendingRowHtml + timelineHtml;
                 }
             }
 
