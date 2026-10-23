@@ -1,3 +1,38 @@
+<style>
+    .footer-widget__info-pair {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px 28px;
+        width: 100%;
+        flex: 1 1 100%;
+    }
+    .footer-widget__info-pair .footer-widget__info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        color: var(--transwide-text-dark, #95B7D1);
+    }
+    .footer-widget__info-pair .footer-widget__info-item a {
+        color: inherit;
+    }
+    .footer-widget__info-pair .footer-widget__info-item a:hover {
+        color: var(--transwide-base, #DD111E);
+    }
+    .footer-widget__info > li.footer-widget__info-address {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+    @media (max-width: 575px) {
+        .footer-widget__info-pair {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+    .main-footer .main-footer__copyright {
+        color: var(--transwide-base, #DD111E);
+    }
+</style>
 <footer class="main-footer section-space-top">
     <div class="main-footer__bg" style="background-image: url(assets/images/backgrounds/footer-bg-1-1.jpg);"></div><!-- /.main-footer__bg -->
     <div class="main-footer__top">
@@ -75,15 +110,27 @@
                             <div class="col-12">
                                 <div class="footer-widget footer-widget--info">
                                     <ul class="footer-widget__info list-unstyled wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="00ms">
-                                        <li>
-                                            <span class="footer-widget__info__icon"><i class="icon-phone-2"></i></span>
-                                            <a href="{{ url('tel:+919840859711') }}">+91 9840859711</a>
+                                        <li class="footer-widget__info-pair">
+                                            <div class="footer-widget__info-item">
+                                                <span class="footer-widget__info__icon"><i class="icon-phone-2"></i></span>
+                                                <a href="{{ url('tel:+919382307611') }}">+91 93823 07611</a>
+                                            </div>
+                                            <div class="footer-widget__info-item">
+                                                <span class="footer-widget__info__icon"><i class="icon-email"></i></span>
+                                                <a href="{{ url('mailto:athar@elitewave360.in') }}">athar@elitewave360.in</a>
+                                            </div>
                                         </li>
-                                        <li>
-                                            <span class="footer-widget__info__icon"><i class="icon-email"></i></span>
-                                            <a href="{{ url('mailto:info@elitewave360.in') }}">info@elitewave360.in</a>
+                                        <li class="footer-widget__info-pair">
+                                            <div class="footer-widget__info-item">
+                                                <span class="footer-widget__info__icon"><i class="icon-phone-2"></i></span>
+                                                <a href="{{ url('tel:+919840859711') }}">+91 9840859711</a>
+                                            </div>
+                                            <div class="footer-widget__info-item">
+                                                <span class="footer-widget__info__icon"><i class="icon-email"></i></span>
+                                                <a href="{{ url('mailto:info@elitewave360.in') }}">info@elitewave360.in</a>
+                                            </div>
                                         </li>
-                                        <li>
+                                        <li class="footer-widget__info-address">
                                             <span class="footer-widget__info__icon"><i class="icon-location"></i></span>
                                             <a href="https://maps.app.goo.gl/pbb1F3Cd4zRRVCFk6">#10/35, M.V.Badran Street, Anaikar Complex Second Floor, <br>
                                      Naval Hospital Road, Periamet, Chennai - 600 003</a>
@@ -119,7 +166,7 @@
         <div class="container">
             <div class="main-footer__bottom__inner">
                 <p class="main-footer__copyright">
-                    &copy; Copyright <span class="dynamic-year"></span> by EliteWave 360 logistics.
+                    &copy; <span class="dynamic-year"></span> by EliteWave 360 logistics.
                 </p>
             </div><!-- /.main-footer__inner -->
         </div><!-- /.container -->

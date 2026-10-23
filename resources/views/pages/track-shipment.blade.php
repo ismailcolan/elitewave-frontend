@@ -172,12 +172,33 @@
         color: #dd111e;
         text-decoration: none;
     }
+    .track-mode-block .track-value {
+        margin-bottom: 0;
+    }
+    .track-mode-value {
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    .track-mode-value .track-mode-text {
+        color: #1a1a1a;
+        font-weight: 700;
+        font-size: 0.92rem;
+        line-height: 1.35;
+    }
     .track-mode-icon {
-        color: var(--transwide-base);
-        margin-right: 6px;
-        font-size: 0.9rem;
-        width: 16px;
-        text-align: center;
+        color: #1e6bd6;
+        font-size: 1.45rem;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+    .track-mode-icon.mode-truck {
+        font-size: 1.55rem;
+        transform: scaleX(1.35);
+        transform-origin: center center;
     }
 
     /* ---------- Status header ---------- */
@@ -247,9 +268,17 @@
     .track-queries-box small {
         color: #9a9a9a;
         display: block;
-        margin-bottom: 12px;
+        margin-bottom: 8px;
+        font-size: 0.78rem;
     }
-
+    .track-queries-box .track-queries-name {
+        display: block;
+        color: #1a1a1a;
+        font-weight: 700;
+        font-size: 0.92rem;
+        margin-bottom: 12px;
+        line-height: 1.3;
+    }
     /* ---------- Feedback row ---------- */
     .track-feedback {
         text-align: center;
@@ -264,28 +293,148 @@
         font-weight: 600;
         margin-bottom: 14px;
     }
-    .experience-btn {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        border: 1px solid #ececec;
-        background: #fafafa;
+    .tracking-rating-saved-row {
+        margin-top: 12px;
+        display: none;
+        justify-content: center;
+        text-align: center;
+    }
+    .tracking-rating-saved-row.is-visible {
+        display: flex;
+    }
+    .tracking-rating-saved-row.is-editing {
+        display: block;
+        width: 100%;
+    }
+    .tracking-rating-saved-inline {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.25rem;
-        font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-        line-height: 1;
-        color: #b0b0b0;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        margin: 0 5px;
+        flex-wrap: wrap;
+        gap: 12px;
+        max-width: 100%;
     }
-    .experience-btn:hover {
-        background-color: #fff;
-        border-color: var(--transwide-base);
-        color: var(--transwide-base);
-        transform: translateY(-2px);
+    .tracking-rating-saved-row.is-editing .tracking-rating-saved-inline {
+        display: none;
+    }
+    #trackingRatingSaved {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin: 0;
+    }
+    #trackingRatingSavedEditHint {
+        display: none;
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin: 0;
+        text-align: center;
+    }
+    .tracking-rating-saved-row.is-editing #trackingRatingSavedEditHint {
+        display: block;
+    }
+    .tracking-rating-edit-btn {
+        border: none;
+        background: transparent;
+        padding: 0;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #1e6bd6;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+    .tracking-rating-edit-btn:hover {
+        color: #1558b0;
+    }
+    .tracking-rating-ajio {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 0 8px;
+    }
+    .tracking-rating-ajio.is-locked {
+        pointer-events: none;
+    }
+    .tracking-rating-ajio.is-locked .rating-segment-btn {
+        cursor: default;
+    }
+    .rating-meter-wrap {
+        position: relative;
+        padding-top: 14px;
+    }
+    .rating-pointer {
+        position: absolute;
+        top: 0;
+        left: 5%;
+        width: 0;
+        height: 0;
+        margin-left: -7px;
+        border-left: 7px solid transparent;
+        border-right: 7px solid transparent;
+        border-top: 10px solid #1a1a1a;
+        transition: left 0.2s ease;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .rating-pointer.is-visible {
+        opacity: 1;
+    }
+    .tracking-rating-scale {
+        display: flex;
+        width: 100%;
+        height: 38px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35);
+    }
+    .rating-segment-btn {
+        flex: 1;
+        border: none;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        min-width: 0;
+        position: relative;
+        transition: filter 0.15s ease, transform 0.12s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.95);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+        line-height: 1;
+    }
+    .rating-segment-btn + .rating-segment-btn {
+        box-shadow: -1px 0 0 rgba(255,255,255,0.65);
+    }
+    .rating-segment-btn:hover:not(:disabled) {
+        filter: brightness(1.08);
+    }
+    .rating-segment-btn.is-selected {
+        filter: brightness(1.12);
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.95);
+        z-index: 1;
+        transform: scale(1.02);
+        font-size: 0.86rem;
+    }
+    .rating-segment-btn:disabled {
+        cursor: default;
+    }
+    .rating-segment-btn.seg-1, .rating-segment-btn.seg-2 { background: #c62828; }
+    .rating-segment-btn.seg-3, .rating-segment-btn.seg-4 { background: #ef6c00; }
+    .rating-segment-btn.seg-5, .rating-segment-btn.seg-6 { background: #f9a825; }
+    .rating-segment-btn.seg-7, .rating-segment-btn.seg-8 { background: #7cb342; }
+    .rating-segment-btn.seg-9, .rating-segment-btn.seg-10 { background: #2e7d32; }
+    @media (max-width: 480px) {
+        .tracking-rating-scale {
+            height: 34px;
+        }
+        .rating-segment-btn {
+            font-size: 0.68rem;
+        }
+        .rating-segment-btn.is-selected {
+            font-size: 0.74rem;
+        }
     }
 
     /* ---------- Compact package delivery status (vertical mini-timeline) ---------- */
@@ -631,12 +780,12 @@
                         <i class="fas fa-search-location"></i>
                     </div>
                     <h3 class="mb-2 fw-bold text-dark">Track Shipment</h3>
-                    <p class="text-muted mb-4 small">Enter your 12-digit consignment number to check its real-time shipping progress.</p>
+                    <p class="text-muted mb-4 small">Enter your 12-digit tracking number to check its real-time shipping progress.</p>
 
                     <form id="trackingPageForm">
                         <div class="input-group border rounded-3 p-1 mb-3">
                             <span class="input-group-text border-0 bg-transparent text-muted"><i class="fas fa-search"></i></span>
-                            <input type="text" class="form-control border-0 shadow-none fs-6" id="trackingPageCodeInput" placeholder="Enter 12-digit tracking number" maxlength="12" pattern="[0-9]{12}" inputmode="numeric" required autocomplete="off">
+                            <input type="text" class="form-control border-0 shadow-none fs-6" id="trackingPageCodeInput" placeholder="Enter 12-digit tracking number" maxlength="20" inputmode="numeric" required autocomplete="off">
                             <button class="btn rounded-3 px-4 fw-bold text-white" type="submit" style="background-color: var(--transwide-base); border-color: var(--transwide-base);">Track</button>
                         </div>
                         <div class="text-danger text-start px-2 small mb-3" id="trackingPageError" style="display: none; font-weight: 600;"></div>
@@ -723,10 +872,11 @@
                                 <span class="track-label">Packages</span>
                                 <span class="track-value" id="resPackages">5</span>
                             </div>
-                            <div class="track-side-block">
-                                <span class="track-label">Mode</span>
-                                <span class="track-value" id="resMode">Surface</span>
-                            </div>
+                        </div>
+
+                        <div class="track-side-block track-mode-block">
+                            <span class="track-label">Mode</span>
+                            <span class="track-value" id="resMode">Surface</span>
                         </div>
 
                         <div class="track-side-block track-expected-block">
@@ -737,7 +887,10 @@
 
                         <div class="track-queries-box">
                             <small>For delivery queries</small>
+                            <span class="track-queries-name">Mohammed Athar</span>
                             <a href="tel:+919840859711"><i class="fas fa-phone-alt me-1"></i> +91 98408 59711</a>
+                            <a href="tel:+919382307611"><i class="fas fa-phone-alt me-1"></i> +91 93823 07611</a>
+                            <a href="mailto:athar@elitewave360.in"><i class="fas fa-envelope me-1"></i> athar@elitewave360.in</a>
                             <a href="mailto:info@elitewave360.in"><i class="fas fa-envelope me-1"></i> info@elitewave360.in</a>
                         </div>
                     </div>
@@ -764,16 +917,25 @@
                             </div>
                         </div>
 
-                        <div class="track-feedback" id="trackingRatingSection"> 
+                        <div class="track-feedback" id="trackingRatingSection">
                             <h6>How was your delivery experience?</h6>
-                            <div id="trackingRatingEmojis">
-                                <span class="experience-btn rating-emoji" data-rating="1" title="Very Bad" onclick="submitRating(1)">&#128544;</span>
-                                <span class="experience-btn rating-emoji" data-rating="2" title="Bad" onclick="submitRating(2)">&#128542;</span>
-                                <span class="experience-btn rating-emoji" data-rating="3" title="Average" onclick="submitRating(3)">&#128528;</span>
-                                <span class="experience-btn rating-emoji" data-rating="4" title="Good" onclick="submitRating(4)">&#128522;</span>
-                                <span class="experience-btn rating-emoji" data-rating="5" title="Excellent" onclick="submitRating(5)">&#129321;</span>
+                            <div class="tracking-rating-ajio" id="trackingRatingWidget">
+                                <div class="rating-meter-wrap">
+                                    <div class="rating-pointer" id="ratingPointer" aria-hidden="true"></div>
+                                    <div id="trackingRatingScale" class="tracking-rating-scale" data-selected-rating="" data-rating-locked="0" role="group" aria-label="Rate from 1 to 10">
+                                        @for ($score = 1; $score <= 10; $score++)
+                                            <button type="button" class="rating-segment-btn seg-{{ $score }}" data-rating="{{ $score }}" title="Rate {{ $score }} out of 10" onclick="submitRating({{ $score }})" aria-label="{{ $score }} out of 10">{{ $score }}</button>
+                                        @endfor
+                                    </div>
+                                </div>
                             </div>
-                            <div id="trackingRatingSaved" style="display:none;margin-top:10px;font-size:0.85rem;color:#6c757d;"></div>
+                            <div class="tracking-rating-saved-row" id="trackingRatingSavedRow">
+                                <div class="tracking-rating-saved-inline" id="trackingRatingSavedInline">
+                                    <span id="trackingRatingSaved"></span>
+                                    <button type="button" class="tracking-rating-edit-btn" id="trackingRatingEditBtn" onclick="editTrackingRating()">Edit rating</button>
+                                </div>
+                                <p id="trackingRatingSavedEditHint"></p>
+                            </div>
                         </div>
 
                         <!-- Compact package delivery status -->
@@ -844,9 +1006,30 @@
         var pageCodeInput = document.getElementById('trackingPageCodeInput');
         var pageError = document.getElementById('trackingPageError');
 
+        function normalizeTrackingDigits(value) {
+            return String(value || '').replace(/\D/g, '').slice(0, 12);
+        }
+
+        function applyTrackingInputValue(el) {
+            el.value = normalizeTrackingDigits(el.value);
+        }
+
+        pageCodeInput.addEventListener('input', function() {
+            applyTrackingInputValue(this);
+            pageError.style.display = 'none';
+            pageError.textContent = '';
+        });
+
+        pageCodeInput.addEventListener('paste', function() {
+            var el = this;
+            setTimeout(function() {
+                applyTrackingInputValue(el);
+            }, 0);
+        });
+
         // Extract tracking code from URL query parameter
         var urlParams = new URLSearchParams(window.location.search);
-        var trackingCode = urlParams.get('code');
+        var trackingCode = normalizeTrackingDigits(urlParams.get('code'));
 
         if (trackingCode && /^\d{12}$/.test(trackingCode)) {
             fetchTrackingDetails(trackingCode);
@@ -857,12 +1040,13 @@
 
         pageForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            var code = pageCodeInput.value.trim();
+            applyTrackingInputValue(pageCodeInput);
+            var code = pageCodeInput.value;
             pageError.style.display = 'none';
             pageError.textContent = '';
 
             if (!code || !/^\d{12}$/.test(code)) {
-                pageError.textContent = 'Please enter a valid 12-digit tracking number.';
+                pageError.textContent = 'Please enter a valid 12-digit tracking number (spaces are ignored).';
                 pageError.style.display = 'block';
                 return;
             }
@@ -1083,20 +1267,28 @@ var isFullDelivery =
             var modeText = details.mode || '-';
             var modeEl = document.getElementById('resMode');
             if (!modeText || modeText === '-') {
+                modeEl.classList.remove('track-mode-value');
                 modeEl.textContent = '-';
             } else {
                 var modeLower = modeText.toLowerCase();
                 var modeIcon = 'fas fa-truck';
+                var isTruckMode = true;
                 if (modeLower.indexOf('air') !== -1 || modeLower.indexOf('flight') !== -1) {
                     modeIcon = 'fas fa-plane';
+                    isTruckMode = false;
                 } else if (modeLower.indexOf('train') !== -1 || modeLower.indexOf('rail') !== -1) {
                     modeIcon = 'fas fa-train';
+                    isTruckMode = false;
                 } else if (modeLower.indexOf('sea') !== -1 || modeLower.indexOf('ship') !== -1 || modeLower.indexOf('ocean') !== -1) {
                     modeIcon = 'fas fa-ship';
+                    isTruckMode = false;
                 } else if (modeLower.indexOf('express') !== -1) {
                     modeIcon = 'fas fa-shipping-fast';
+                    isTruckMode = false;
                 }
-                modeEl.innerHTML = '<i class="' + modeIcon + ' track-mode-icon"></i>' + modeText;
+                modeEl.classList.add('track-mode-value');
+                var iconClass = 'track-mode-icon' + (isTruckMode ? ' mode-truck' : '');
+                modeEl.innerHTML = '<span class="track-mode-text">' + modeText + '</span><i class="' + modeIcon + ' ' + iconClass + '" aria-hidden="true"></i>';
             }
             // document.getElementById('resCurrentLocation').textContent = getCityName(details.current_location || details.origin) || '-';
 
@@ -1161,25 +1353,12 @@ var isFullDelivery =
                 document.getElementById('consignorPhoneToggle').style.display = 'none';
             }
 
-            // Restore saved rating
+            // Restore or reset rating UI
             var savedRating = parseInt(data.saved_rating) || 0;
-            var ratingEmojisContainer = document.getElementById('trackingRatingEmojis');
             if (savedRating) {
-                var emojis = ratingEmojisContainer.querySelectorAll('.rating-emoji');
-                emojis.forEach(function(el) {
-                    el.style.pointerEvents = 'none';
-                    el.style.cursor = 'default';
-                    el.style.opacity = '0.4';
-                    if (parseInt(el.getAttribute('data-rating')) === savedRating) {
-                        el.style.opacity = '1';
-                        el.style.transform = 'scale(1.25)';
-                        el.style.borderColor = 'var(--transwide-base)';
-                    }
-                });
-                ratingEmojisContainer.setAttribute('data-selected-rating', savedRating);
-                document.getElementById('trackingRatingSection').querySelector('h6').textContent = 'Your delivery experience rating';
-                document.getElementById('trackingRatingSaved').style.display = 'block';
-                document.getElementById('trackingRatingSaved').textContent = 'You rated this delivery ' + savedRating + '/5';
+                lockRatingWidget(savedRating);
+            } else {
+                resetRatingWidget();
             }
 
             document.getElementById('resHistoryCount').textContent = history.length + (history.length === 1 ? ' update' : ' updates');
@@ -1281,29 +1460,183 @@ var isFullDelivery =
         }
     });
 
+    var ratingSaveInFlight = false;
+
+    function isRatingLocked() {
+        var ratingScale = document.getElementById('trackingRatingScale');
+        return ratingScale && ratingScale.getAttribute('data-rating-locked') === '1';
+    }
+
+    function updateRatingPointer(rating) {
+        var pointer = document.getElementById('ratingPointer');
+        if (!pointer) return;
+        if (!rating || rating < 1 || rating > 10) {
+            pointer.classList.remove('is-visible');
+            return;
+        }
+        var pct = ((rating - 0.5) / 10) * 100;
+        pointer.style.left = pct + '%';
+        pointer.classList.add('is-visible');
+    }
+
+    function updateRatingSummary(rating, options) {
+        options = options || {};
+        var ratingSection = document.getElementById('trackingRatingSection');
+        var savedEl = document.getElementById('trackingRatingSaved');
+        var savedRow = document.getElementById('trackingRatingSavedRow');
+        var editHint = document.getElementById('trackingRatingSavedEditHint');
+        if (!ratingSection || !savedEl) return;
+
+        if (rating > 0) {
+            ratingSection.querySelector('h6').textContent = options.editing
+                ? 'Update your delivery experience rating'
+                : 'Your delivery experience rating';
+            if (savedRow) {
+                savedRow.classList.add('is-visible');
+                savedRow.classList.toggle('is-editing', !!options.editing);
+            }
+            savedEl.textContent = 'You rated this delivery ' + rating + '/10';
+            if (editHint) {
+                editHint.textContent = options.editing
+                    ? 'Current rating: ' + rating + '/10 — choose a new score below'
+                    : '';
+            }
+        } else {
+            ratingSection.querySelector('h6').textContent = 'How was your delivery experience?';
+            if (savedRow) {
+                savedRow.classList.remove('is-visible');
+                savedRow.classList.remove('is-editing');
+            }
+            savedEl.textContent = '';
+            if (editHint) editHint.textContent = '';
+        }
+    }
+
+    function applyRatingVisual(rating) {
+        var ratingScale = document.getElementById('trackingRatingScale');
+        if (!ratingScale) return;
+
+        ratingScale.querySelectorAll('.rating-segment-btn').forEach(function(btn) {
+            var score = parseInt(btn.getAttribute('data-rating'));
+            btn.classList.toggle('is-selected', rating > 0 && score === rating);
+        });
+
+        updateRatingPointer(rating);
+    }
+
+    function lockRatingWidget(rating) {
+        var ratingScale = document.getElementById('trackingRatingScale');
+        var widget = document.getElementById('trackingRatingWidget');
+        if (!ratingScale) return;
+
+        ratingScale.setAttribute('data-selected-rating', String(rating));
+        ratingScale.setAttribute('data-rating-locked', '1');
+        if (widget) widget.classList.add('is-locked');
+
+        applyRatingVisual(rating);
+        updateRatingSummary(rating);
+
+        ratingScale.querySelectorAll('.rating-segment-btn').forEach(function(btn) {
+            btn.disabled = true;
+        });
+
+        ratingScale.removeAttribute('data-rating-editing');
+    }
+
+    function unlockRatingForEdit() {
+        var ratingScale = document.getElementById('trackingRatingScale');
+        var widget = document.getElementById('trackingRatingWidget');
+        if (!ratingScale || !widget) return;
+
+        var current = parseInt(ratingScale.getAttribute('data-selected-rating')) || 0;
+        if (!current) return;
+
+        ratingScale.setAttribute('data-rating-locked', '0');
+        ratingScale.setAttribute('data-rating-editing', '1');
+        widget.classList.remove('is-locked');
+
+        ratingScale.querySelectorAll('.rating-segment-btn').forEach(function(btn) {
+            btn.disabled = false;
+        });
+
+        applyRatingVisual(current);
+        updateRatingSummary(current, { editing: true });
+    }
+
+    window.editTrackingRating = function() {
+        if (ratingSaveInFlight || !isRatingLocked()) return;
+        unlockRatingForEdit();
+    };
+
+    function resetRatingWidget() {
+        var ratingScale = document.getElementById('trackingRatingScale');
+        var widget = document.getElementById('trackingRatingWidget');
+        if (!ratingScale) return;
+
+        ratingScale.setAttribute('data-selected-rating', '');
+        ratingScale.setAttribute('data-rating-locked', '0');
+        if (widget) widget.classList.remove('is-locked');
+
+        ratingScale.querySelectorAll('.rating-segment-btn').forEach(function(btn) {
+            btn.disabled = false;
+        });
+
+        applyRatingVisual(0);
+        updateRatingSummary(0);
+        ratingSaveInFlight = false;
+    }
+
+    function initRatingHoverPreview() {
+        var ratingScale = document.getElementById('trackingRatingScale');
+        if (!ratingScale || ratingScale.getAttribute('data-rating-hover-init') === '1') return;
+        ratingScale.setAttribute('data-rating-hover-init', '1');
+
+        ratingScale.querySelectorAll('.rating-segment-btn').forEach(function(btn) {
+            btn.addEventListener('mouseenter', function() {
+                if (isRatingLocked()) return;
+                applyRatingVisual(parseInt(btn.getAttribute('data-rating')));
+            });
+        });
+
+        ratingScale.addEventListener('mouseleave', function() {
+            if (isRatingLocked()) return;
+            var committed = parseInt(ratingScale.getAttribute('data-selected-rating')) || 0;
+            applyRatingVisual(committed);
+        });
+    }
+
+    initRatingHoverPreview();
+
     window.submitRating = function(rating) {
+        if (isRatingLocked() || ratingSaveInFlight) return;
+
         var trackingCode = document.getElementById('resTrackingNo').textContent.replace('#', '');
         if (!trackingCode || trackingCode === '-') return;
 
-        var emojis = document.querySelectorAll('#trackingRatingEmojis .rating-emoji');
-        var currentSelection = document.getElementById('trackingRatingEmojis').getAttribute('data-selected-rating');
+        var ratingScale = document.getElementById('trackingRatingScale');
+        var previousCommitted = ratingScale ? (parseInt(ratingScale.getAttribute('data-selected-rating')) || 0) : 0;
+        var wasEditing = ratingScale && ratingScale.getAttribute('data-rating-editing') === '1';
 
-        emojis.forEach(function(el) {
-            el.style.opacity = '0.4';
-            el.style.transform = '';
-            el.style.borderColor = '';
-        });
+        rating = parseInt(rating);
+        if (rating < 1 || rating > 10) return;
 
-        var selected = document.querySelector('#trackingRatingEmojis .rating-emoji[data-rating="' + rating + '"]');
-        if (selected) {
-            selected.style.opacity = '1';
-            selected.style.transform = 'scale(1.25)';
-            selected.style.borderColor = 'var(--transwide-base)';
+        if (wasEditing && rating === previousCommitted) {
+            if (ratingScale) ratingScale.removeAttribute('data-rating-editing');
+            lockRatingWidget(rating);
+            return;
         }
 
-        if (currentSelection === String(rating)) return;
+        ratingSaveInFlight = true;
+        lockRatingWidget(rating);
 
-        document.getElementById('trackingRatingEmojis').setAttribute('data-selected-rating', rating);
+        function restoreRatingAfterFailure() {
+            if (wasEditing && previousCommitted) {
+                if (ratingScale) ratingScale.removeAttribute('data-rating-editing');
+                lockRatingWidget(previousCommitted);
+            } else {
+                resetRatingWidget();
+            }
+        }
 
         var xhr = new XMLHttpRequest();
         xhr.open('POST', '{{ route("track.rate") }}', true);
@@ -1312,20 +1645,29 @@ var isFullDelivery =
         xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
 
         xhr.onload = function() {
+            ratingSaveInFlight = false;
+            var savedEl = document.getElementById('trackingRatingSaved');
             if (xhr.status === 200) {
                 try {
                     var resp = JSON.parse(xhr.responseText);
-                    if (resp.status === 'success') {
-                        emojis.forEach(function(el) {
-                            el.style.pointerEvents = 'none';
-                            el.style.cursor = 'default';
-                        });
-                        document.getElementById('trackingRatingSection').querySelector('h6').textContent = 'Your delivery experience rating';
-                        document.getElementById('trackingRatingSaved').style.display = 'block';
-                        document.getElementById('trackingRatingSaved').textContent = 'You rated this delivery ' + rating + '/5';
+                    if (resp.status !== 'success') {
+                        restoreRatingAfterFailure();
+                        if (savedEl) savedEl.textContent = 'Could not save your rating. Please try again.';
                     }
-                } catch(e) {}
+                } catch (e) {
+                    restoreRatingAfterFailure();
+                }
+            } else {
+                restoreRatingAfterFailure();
+                if (savedEl) savedEl.textContent = 'Could not save your rating. Please try again.';
             }
+        };
+
+        xhr.onerror = function() {
+            ratingSaveInFlight = false;
+            restoreRatingAfterFailure();
+            var savedEl = document.getElementById('trackingRatingSaved');
+            if (savedEl) savedEl.textContent = 'Could not save your rating. Please try again.';
         };
 
         xhr.send(JSON.stringify({ tracking_code: trackingCode, rating: rating }));

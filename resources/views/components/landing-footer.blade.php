@@ -11,7 +11,7 @@
             </div><!-- /.container -->
             <div class="container">
                 <div class="main-footer__copyright text-center">
-                    <p>© Copyright <span class="dynamic-year"></span><!-- /.dynamic-year --> by EliteWave 360</p>
+                    <p>© <span class="dynamic-year"></span><!-- /.dynamic-year --> by EliteWave 360</p>
                 </div><!-- /.footer-copyright -->
             </div><!-- /.container -->
         </footer>

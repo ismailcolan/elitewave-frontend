@@ -8,6 +8,10 @@ class TrackingController extends Controller
 {
     public function track(Request $request)
     {
+        $request->merge([
+            'tracking_code' => $this->normalizeTrackingCode($request->input('tracking_code')),
+        ]);
+
         $request->validate([
             'tracking_code' => 'required|string|size:12|regex:/^[0-9]+$/',
         ]);
@@ -67,9 +71,13 @@ class TrackingController extends Controller
 
     public function saveRating(Request $request)
     {
+        $request->merge([
+            'tracking_code' => $this->normalizeTrackingCode($request->input('tracking_code')),
+        ]);
+
         $request->validate([
             'tracking_code' => 'required|string|size:12|regex:/^[0-9]+$/',
-            'rating' => 'required|integer|between:1,5',
+            'rating' => 'required|integer|between:1,10',
         ]);
 
         $trackingCode = $request->input('tracking_code');
@@ -85,6 +93,11 @@ class TrackingController extends Controller
             'message' => 'Thank you for your rating!',
             'rating' => (int) $rating->rating
         ]);
+    }
+
+    private function normalizeTrackingCode($value): string
+    {
+        return preg_replace('/\D+/', '', (string) $value);
     }
 
     private function mapCityNames($data)

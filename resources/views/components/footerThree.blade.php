@@ -125,7 +125,7 @@
             <div class="container">
                 <div class="main-footer__bottom__inner">
                     <p class="main-footer__copyright">
-                        &copy; Copyright <span class="dynamic-year"></span> by EliteWave 360.
+                        &copy; <span class="dynamic-year"></span> by EliteWave 360.
                     </p>
                 </div><!-- /.main-footer__inner -->
             </div><!-- /.container -->

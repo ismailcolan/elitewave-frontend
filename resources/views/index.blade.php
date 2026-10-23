@@ -360,7 +360,7 @@
                             <img src="{{ asset('/assets/images/logo-light.png') }}" alt="EliteWave360" style="height:40px;">
                         </div> -->
                         <h3 class="tracking-panel__title">Track Your Shipment</h3>
-                        <p class="tracking-panel__desc">Enter your 12-digit Consignment PNR to get real-time status of your shipment.</p>
+                        <p class="tracking-panel__desc">Enter your 12-digit tracking number to get real-time status of your shipment.</p>
                     </div>
                     <div class="tracking-panel__form">
                         <form id="trackingForm" method="POST">
@@ -368,7 +368,7 @@
                             <div class="tracking-panel__input-group">
                                 <div class="tracking-panel__input-wrapper">
                                     <span class="tracking-panel__input-icon"><i class="fas fa-search"></i></span>
-                                    <input type="text" class="tracking-panel__input" id="trackingCode" name="tracking_code" placeholder="Enter 12-digit Consignment PNR" maxlength="12" autocomplete="off" inputmode="numeric" pattern="[0-9]{12}">
+                                    <input type="text" class="tracking-panel__input" id="trackingCode" name="tracking_code" placeholder="Enter 12-digit tracking number" maxlength="20" autocomplete="off" inputmode="numeric">
                                 </div>
                                 <button type="submit" class="tracking-panel__btn" id="trackBtn">
                                     <span class="tracking-panel__btn-icon"><i class="fas fa-arrow-right"></i></span>
@@ -1869,9 +1869,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (!form) return;
 
+    function normalizeTrackingDigits(value) {
+        return String(value || '').replace(/\D/g, '').slice(0, 12);
+    }
+
+    function applyTrackingInputValue(el) {
+        el.value = normalizeTrackingDigits(el.value);
+    }
+
     form.addEventListener('submit', function(e) {
         e.preventDefault();
-        var code = input.value.trim();
+        applyTrackingInputValue(input);
+        var code = input.value;
         error.classList.remove('show');
         input.classList.remove('error');
         error.textContent = '';
@@ -1882,7 +1891,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         if (!/^\d{12}$/.test(code)) {
-            showError('Tracking number must be exactly 12 digits (0-9 only).');
+            showError('Tracking number must be exactly 12 digits. Spaces from GCN copy are removed automatically.');
             return;
         }
 
@@ -1891,9 +1900,16 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     input.addEventListener('input', function() {
-        this.value = this.value.replace(/\D/g, '');
+        applyTrackingInputValue(this);
         error.classList.remove('show');
         input.classList.remove('error');
+    });
+
+    input.addEventListener('paste', function() {
+        var el = this;
+        setTimeout(function() {
+            applyTrackingInputValue(el);
+        }, 0);
     });
 
     function showError(msg) {
