@@ -14,21 +14,32 @@ class TrackingController extends Controller
 
         $request->validate([
             'tracking_code' => 'required|string|size:12|regex:/^[0-9]+$/',
+            'grn_no' => 'nullable|string|max:40',
+            'verified_mobile' => ['nullable', 'regex:/^[0-9]{10}$/'],
         ]);
 
         $trackingCode = $request->input('tracking_code');
+        $grnNo = trim((string) $request->input('grn_no', ''));
+        $verifiedMobile = preg_replace('/\D+/', '', (string) $request->input('verified_mobile', ''));
 
-        $data = json_encode(['tracking_code' => $trackingCode]);
+        $payload = ['tracking_code' => $trackingCode];
+        if ($grnNo !== '') {
+            $payload['grn_no'] = $grnNo;
+        }
+        $data = json_encode($payload);
 
-        // $ch = curl_init('https://elitewave360.in/php/api/public/track_consignment.php');
-    $ch = curl_init('https://elitewave360.in/web/track_consignment-api.php');
+        $endpoint = config('tracking.endpoint');
+        if (!is_string($endpoint) || $endpoint === '') {
+            $endpoint = 'https://elitewave360.in/web/track_consignment-api.php';
+        }
+        $ch = curl_init($endpoint);
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => $data,
             CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 30,
-            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_TIMEOUT => (int) config('tracking.timeout', 30),
+            CURLOPT_CONNECTTIMEOUT => (int) config('tracking.connect_timeout', 10),
         ]);
 
         $response = curl_exec($ch);
@@ -47,6 +58,24 @@ class TrackingController extends Controller
         if ($httpCode === 200) {
             $result = json_decode($response, true);
             if (isset($result['status']) && $result['status'] === 'success' && isset($result['data'])) {
+                if ($verifiedMobile !== '') {
+                    $auth = $this->assertTrackingAuthorized($trackingCode, $verifiedMobile);
+                    if (!$auth['ok']) {
+                        return response()->json([
+                            'status' => 'error',
+                            'message' => $auth['message'],
+                        ], $auth['status']);
+                    }
+                }
+                if ($grnNo !== '') {
+                    $returned = trim((string) ($result['data']['consignment_details']['grn_no'] ?? ''));
+                    if (strcasecmp(preg_replace('/\s+/', '', $returned), preg_replace('/\s+/', '', $grnNo)) !== 0) {
+                        return response()->json([
+                            'status' => 'error',
+                            'message' => 'I couldn\'t find a consignment with those details. Please check them and try again.',
+                        ], 404);
+                    }
+                }
                 $result['data'] = $this->mapCityNames($result['data']);
                 try {
                     $rating = \App\Models\ShipmentRating::where('tracking_code', $trackingCode)->first();
@@ -98,6 +127,51 @@ class TrackingController extends Controller
     private function normalizeTrackingCode($value): string
     {
         return preg_replace('/\D+/', '', (string) $value);
+    }
+
+    private function assertTrackingAuthorized(string $trackingCode, string $mobile): array
+    {
+        $endpoint = config('chat.track_auth_endpoint');
+        if (!is_string($endpoint) || $endpoint === '') {
+            return ['ok' => true, 'status' => 200, 'message' => ''];
+        }
+
+        $ch = curl_init($endpoint);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => json_encode([
+                'mobile' => $mobile,
+                'tracking_code' => $trackingCode,
+            ]),
+            CURLOPT_HTTPHEADER => [
+                'Accept: application/json',
+                'Content-Type: application/json',
+                'X-Chat-Token: ' . config('chat.token'),
+            ],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 20,
+        ]);
+        $raw = curl_exec($ch);
+        $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        $decoded = json_decode((string) $raw, true);
+        if ($code < 200 || $code >= 300 || !is_array($decoded) || empty($decoded['ok'])) {
+            return [
+                'ok' => false,
+                'status' => 502,
+                'message' => 'Unable to verify shipment ownership. Please try again.',
+            ];
+        }
+        if (empty($decoded['authorized'])) {
+            return [
+                'ok' => false,
+                'status' => 403,
+                'message' => 'This consignment does not match the verified mobile number.',
+            ];
+        }
+
+        return ['ok' => true, 'status' => 200, 'message' => ''];
     }
 
     private function mapCityNames($data)

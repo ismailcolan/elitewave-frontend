@@ -24,6 +24,11 @@
     <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
     <script src="{{ asset("/assets/vendors/transwide-toolbar/js/transwide-toolbar.js") }}"></script>
 
+    <link rel="stylesheet" href="{{ asset('/assets/css/chatbot.css') }}?v=20261119t">
+    <x-chatbot />
+    <script src="{{ asset('/assets/js/chatbot.js') }}?v=20261119t"></script>
+    <script src="{{ asset('/assets/js/chatbot-quote-form.js') }}?v=20261119o"></script>
+
 
 
 

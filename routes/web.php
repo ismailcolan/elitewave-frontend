@@ -15,6 +15,14 @@ Route::get('/track-shipment', [App\Http\Controllers\TrackingController::class, '
 Route::post('/track', [App\Http\Controllers\TrackingController::class, 'track'])->name('track');
 Route::post('/track/rate', [App\Http\Controllers\TrackingController::class, 'saveRating'])->name('track.rate');
 
+Route::get('/chat/quote-options', [App\Http\Controllers\ChatController::class, 'quoteOptions'])->name('chat.quote-options');
+Route::get('/chat/customer', [App\Http\Controllers\ChatController::class, 'customerLookup'])->name('chat.customer');
+Route::post('/chat/quote', [App\Http\Controllers\ChatController::class, 'quote'])->name('chat.quote');
+Route::post('/chat/enquiry', [App\Http\Controllers\ChatController::class, 'enquiry'])->name('chat.enquiry');
+Route::post('/chat/log', [App\Http\Controllers\ChatController::class, 'logQa'])->name('chat.log');
+Route::post('/chat/track-verify', [App\Http\Controllers\ChatController::class, 'trackVerify'])->name('chat.track.verify');
+Route::post('/chat/quote-request', [App\Http\Controllers\ChatController::class, 'quoteRequest'])->name('chat.quote-request');
+
 // Pages routes
 Route::get('/{page}', [PagesController::class, 'show'])->name('page.show');
 Route::get('/{page}/{variation}', [PagesController::class, 'showVariation'])->name('page.variation');
