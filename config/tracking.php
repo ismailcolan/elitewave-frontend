@@ -15,7 +15,7 @@ return [
 
     'provider' => env('TRACKING_PROVIDER', 'elitewave'),
 
-    'endpoint' => env('TRACKING_ENDPOINT', 'https://elitewave360.in/web/track_consignment-api.php'),
+    'endpoint' => env('TRACKING_ENDPOINT', 'https://elitewave360.in/admin/track_consignment-api.php'),
 
     'timeout' => (int) env('TRACKING_TIMEOUT', 30),
 

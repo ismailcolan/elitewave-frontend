@@ -26,6 +26,7 @@
     var logUrl = root.getAttribute('data-log') || '';
     var trackVerifyUrl = root.getAttribute('data-track-verify') || '';
     var quoteRequestUrl = root.getAttribute('data-quote-request') || '';
+    var vehiclesSuggestUrl = root.getAttribute('data-vehicles-suggest') || '';
     var contactUrl = root.getAttribute('data-contact-url') || '/contact';
 
     var state = {
@@ -37,6 +38,7 @@
         visitor: { name: '', mobile: '', customerMode: 'new', client: null },
         quote: null,
         catalog: null,
+        quoteRequestPrefill: null,
         pendingQuestion: '',
         enquiryToken: '',
         abortController: null,
@@ -191,6 +193,7 @@
         state.visitor = { name: '', mobile: '', customerMode: 'new', client: null };
         state.quote = null;
         state.catalog = null;
+        state.quoteRequestPrefill = null;
         state.pendingQuestion = '';
         state.enquiryToken = '';
         messages.textContent = '';
@@ -327,8 +330,51 @@
         }
     }
 
-    async function startQuoteRequestFlow() {
-        addMessage('bot', 'Please share your shipment details in the form below.\nOur team will review your requirements and get back to you with a quotation.');
+    var quoteShipmentFieldKeys = [
+        'email', 'contact_mobile', 'gst_no', 'company_name',
+        'origin_text', 'destination_text', 'origin_city_id', 'destination_city_id',
+        'weight', 'weight_kg', 'origin_pin', 'destination_pin',
+        'package_length', 'package_width', 'package_height', 'package_dim_uom',
+        'transhipment_type', 'locations'
+    ];
+
+    function withoutSavedShipmentFields(obj) {
+        var out = Object.assign({}, obj || {});
+        quoteShipmentFieldKeys.forEach(function (key) {
+            delete out[key];
+        });
+        return out;
+    }
+
+    function mergeQuotePrefill(base) {
+        base = base || {};
+        var draft = {};
+        if (window.ewVehicleCatalog && window.ewVehicleCatalog.readDraft) {
+            draft = window.ewVehicleCatalog.readDraft() || {};
+        }
+        var resumeShipment = !!base.resumeShipment;
+        var freshCatalog = base.source === 'vehicle_catalog' || base.freshForm === true;
+        if (!resumeShipment) {
+            draft = withoutSavedShipmentFields(draft);
+        }
+        var stale = (!resumeShipment || freshCatalog) ? null : state.quoteRequestPrefill;
+        if (stale && !resumeShipment) {
+            stale = withoutSavedShipmentFields(stale);
+        }
+        return Object.assign({}, draft, stale || {}, base);
+    }
+
+    async function startQuoteRequestFlow(prefill) {
+        prefill = mergeQuotePrefill(prefill);
+        state.quoteRequestPrefill = prefill;
+        var intro = 'Please share your shipment details in the form below.\nOur team will review your requirements and get back to you with a quotation.';
+        if (prefill.vehicle_type_name) {
+            intro = 'Selected vehicle: ' + prefill.vehicle_type_name + ' (' + (prefill.vehicle_type_code || '') + ').\n' +
+                'Confirm the details below and complete any missing fields.';
+        } else if (prefill.mode_label) {
+            intro = 'Mode: ' + prefill.mode_label + '.\nComplete the quotation form below.';
+        }
+        addMessage('bot', intro);
         state.loading = true;
         syncSendButton();
         showTyping();
@@ -339,6 +385,9 @@
             if (!result.ok || !modes.length) {
                 addMessage('bot', 'Quote form is unavailable right now. Please try again.');
                 showServiceHome();
+                document.dispatchEvent(new CustomEvent('ew:quote-request-failed', {
+                    detail: { request_id: prefill.request_id || '' }
+                }));
                 return;
             }
             state.catalog = { modes: modes, days: result.payload.delivery_days || [] };
@@ -355,19 +404,51 @@
                     quoteOptionsUrl: quoteOptionsUrl,
                     quoteRequestUrl: quoteRequestUrl,
                     catalog: state.catalog,
+                    prefill: prefill,
                     setLoading: function (next) {
                         state.loading = next;
                         syncSendButton();
+                    },
+                    onDraftChange: function (partial) {
+                        if (window.ewVehicleCatalog && window.ewVehicleCatalog.writeDraft) {
+                            window.ewVehicleCatalog.writeDraft(partial);
+                        }
+                    },
+                    onQuoteSubmitted: function () {
+                        state.quoteRequestPrefill = withoutSavedShipmentFields(state.quoteRequestPrefill);
+                        state.step = 'done';
+                        if (window.ewVehicleCatalog && window.ewVehicleCatalog.clearFormDraft) {
+                            window.ewVehicleCatalog.clearFormDraft();
+                        }
+                        messages.querySelectorAll('[data-ew-quote-form]').forEach(function (node) {
+                            var staleRow = node.closest('.ew-chat__row');
+                            if (staleRow) {
+                                staleRow.remove();
+                            }
+                        });
                     }
                 });
+                document.dispatchEvent(new CustomEvent('ew:quote-request-ready', {
+                    detail: {
+                        request_id: prefill.request_id || '',
+                        vehicle_type_name: prefill.vehicle_type_name || '',
+                        catalog_slug: prefill.catalog_slug || ''
+                    }
+                }));
             } else {
                 addMessage('bot', 'Quote form failed to load. Please refresh and try again.');
                 showServiceHome();
+                document.dispatchEvent(new CustomEvent('ew:quote-request-failed', {
+                    detail: { request_id: prefill.request_id || '' }
+                }));
             }
         } catch (error) {
             removeTyping();
             addMessage('bot', 'Quote form is unavailable right now. Please try again.');
             showServiceHome();
+            document.dispatchEvent(new CustomEvent('ew:quote-request-failed', {
+                detail: { request_id: (prefill && prefill.request_id) || '' }
+            }));
         } finally {
             state.loading = false;
             syncSendButton();
@@ -1671,7 +1752,7 @@
                 return;
             }
             if (key === 'request for quote' || key === 'request a quote' || key === 'quote') {
-                startQuoteRequestFlow();
+                startQuoteRequestFlow(state.quoteRequestPrefill);
                 return;
             }
             if (key === 'support' || key === 'ask a question' || key === 'question') {
@@ -1954,6 +2035,85 @@
     form.addEventListener('submit', function (event) {
         event.preventDefault();
         handleMessage(input.value);
+    });
+
+    function ensureChatReadyForQuote(prefill) {
+        if (!state.visitor.name) {
+            state.visitor.name = 'Guest';
+        }
+        if (!state.visitor.mobile) {
+            state.visitor.mobile = '';
+        }
+        setOpen(true);
+        clearChoices();
+        return mergeQuotePrefill(prefill);
+    }
+
+    window.ewChatOpen = function () {
+        setOpen(true);
+    };
+
+    window.ewOpenQuoteRequest = function (prefill) {
+        prefill = ensureChatReadyForQuote(prefill);
+        messages.querySelectorAll('[data-ew-quote-form]').forEach(function (node) {
+            var row = node.closest('.ew-chat__row');
+            if (row) {
+                row.remove();
+            }
+        });
+        startQuoteRequestFlow(prefill);
+    };
+
+    function mountHelpMeChoose() {
+        if (!vehiclesSuggestUrl) {
+            addMessage('bot', 'Vehicle suggestions are unavailable right now. Browse the road catalog instead.');
+            return;
+        }
+        setOpen(true);
+        clearChoices();
+        addMessage('bot', 'Tell us about your shipment. We will suggest vehicle types that fit your load (based on weight and dimensions).');
+        state.step = 'help_choose_form';
+        if (window.ewChatHelpChoose && window.ewChatHelpChoose.mount) {
+            window.ewChatHelpChoose.mount({
+                messages: messages,
+                scrollMessages: scrollMessages,
+                addMessage: addMessage,
+                vehiclesSuggestUrl: vehiclesSuggestUrl,
+                csrf: csrf,
+                requestJson: requestJson,
+                setLoading: function (next) {
+                    state.loading = next;
+                    syncSendButton();
+                },
+                onSelectVehicle: function (vehicle, shipment) {
+                    var draft = window.ewVehicleCatalog && window.ewVehicleCatalog.readDraft
+                        ? window.ewVehicleCatalog.readDraft() : {};
+                    var prefill = Object.assign({}, draft, shipment, {
+                        vehicle_type_code: vehicle.type_code,
+                        vehicle_type_name: vehicle.type_name,
+                        transport_kind: 'road',
+                        mode_id: draft.mode_id || 0,
+                        mode_label: draft.mode_label || 'Road Transport',
+                        weight: shipment.weight_kg || shipment.weight || 0,
+                        resumeShipment: true
+                    });
+                    if (window.ewVehicleCatalog && window.ewVehicleCatalog.writeDraft) {
+                        window.ewVehicleCatalog.writeDraft(prefill);
+                    }
+                    startQuoteRequestFlow(prefill);
+                }
+            });
+        }
+    }
+
+    window.ewChatStartHelpMeChoose = mountHelpMeChoose;
+
+    document.addEventListener('ew:open-quote-request', function (event) {
+        window.ewOpenQuoteRequest((event && event.detail) || {});
+    });
+    document.addEventListener('ew:start-help-choose', mountHelpMeChoose);
+    document.addEventListener('ew:chat-open', function () {
+        setOpen(true);
     });
 
     resetConversation();

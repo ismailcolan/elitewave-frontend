@@ -6,9 +6,20 @@ use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(VehicleCatalogController $vehicleCatalog)
     {
-        return view('index');
+        $road = $vehicleCatalog->catalogData('road');
+        $rail = $vehicleCatalog->catalogData('rail');
+        $air = $vehicleCatalog->catalogData('air');
+
+        return view('index', [
+            'featuredVehicles' => $road['ok'] ? ($road['featured'] ?? []) : [],
+            'featuredRail' => $rail['ok'] ? ($rail['featured'] ?? []) : [],
+            'featuredAir' => $air['ok'] ? ($air['featured'] ?? []) : [],
+            'roadMode' => $road['road_mode'] ?? ['id' => 0, 'name' => 'Road Transport'],
+            'railMode' => $rail['rail_mode'] ?? ['id' => 0, 'name' => 'Rail Transport'],
+            'airMode' => $air['air_mode'] ?? ['id' => 0, 'name' => 'Air Transport'],
+        ]);
     }
 
     public function indexVariation($variation)

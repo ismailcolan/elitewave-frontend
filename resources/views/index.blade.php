@@ -382,6 +382,97 @@
             </div>
         </section>
 
+        @if(!empty($featuredVehicles) || !empty($featuredRail) || !empty($featuredAir))
+        <link rel="stylesheet" href="{{ asset('/assets/css/vehicle-catalog.css') }}?v=20261202d">
+        @endif
+        @if(!empty($featuredVehicles))
+        <section class="section-space-top ew-vcatalog ew-vcatalog-home" data-ew-vcatalog>
+            <div class="container">
+                <div class="sec-title sec-title--center wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <h6 class="sec-title__tagline">Road fleet</h6>
+                        <img src="{{ asset('/assets/images/shapes/sec-title-shape-1-1.png') }}" alt="" class="sec-title__shape">
+                    </div>
+                    <h3 class="sec-title__title">Popular Road Vehicles</h3>
+                </div>
+                <p class="text-center mb-4">Explore truck types with EliteWave360 branding. Open the full catalog for search and filters.</p>
+                <div class="ew-vcatalog__grid mb-4" data-ew-vcatalog-grid>
+                    @foreach($featuredVehicles as $vehicle)
+                        @include('components.vehicle-catalog-card', [
+                            'vehicle' => $vehicle,
+                            'transportMode' => $roadMode ?? ['id' => 0, 'name' => 'Road Transport'],
+                            'transportKind' => 'road',
+                        ])
+                    @endforeach
+                </div>
+                <div class="text-center">
+                    <a href="{{ route('transport.road') }}#find-vehicle" class="transwide-btn transwide-btn--base">
+                        <span class="transwide-btn__text transwide-btn__text--1">View Full Vehicle Catalog</span>
+                        <span class="transwide-btn__text transwide-btn__text--2">View Full Vehicle Catalog</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        @endif
+
+        @if(!empty($featuredRail))
+        <section class="section-space-top ew-vcatalog ew-vcatalog-home" data-ew-vcatalog>
+            <div class="container">
+                <div class="sec-title sec-title--center wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <h6 class="sec-title__tagline">Rail freight</h6>
+                        <img src="{{ asset('/assets/images/shapes/sec-title-shape-1-1.png') }}" alt="" class="sec-title__shape">
+                    </div>
+                    <h3 class="sec-title__title">Popular Train Services</h3>
+                </div>
+                <div class="ew-vcatalog__grid mb-4" data-ew-vcatalog-grid>
+                    @foreach($featuredRail as $service)
+                        @include('components.vehicle-catalog-card', [
+                            'vehicle' => $service,
+                            'transportMode' => $railMode ?? ['id' => 0, 'name' => 'Rail Transport'],
+                            'transportKind' => 'rail',
+                        ])
+                    @endforeach
+                </div>
+                <div class="text-center">
+                    <a href="{{ route('transport.rail') }}" class="transwide-btn transwide-btn--base">
+                        <span class="transwide-btn__text transwide-btn__text--1">View All Rail Services</span>
+                        <span class="transwide-btn__text transwide-btn__text--2">View All Rail Services</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        @endif
+
+        @if(!empty($featuredAir))
+        <section class="section-space-top ew-vcatalog ew-vcatalog-home" data-ew-vcatalog>
+            <div class="container">
+                <div class="sec-title sec-title--center wow fadeInUp" data-wow-duration="1500ms">
+                    <div class="sec-title__top">
+                        <h6 class="sec-title__tagline">Air cargo</h6>
+                        <img src="{{ asset('/assets/images/shapes/sec-title-shape-1-1.png') }}" alt="" class="sec-title__shape">
+                    </div>
+                    <h3 class="sec-title__title">Popular Air Carriers</h3>
+                </div>
+                <div class="ew-vcatalog__grid mb-4" data-ew-vcatalog-grid>
+                    @foreach($featuredAir as $service)
+                        @include('components.vehicle-catalog-card', [
+                            'vehicle' => $service,
+                            'transportMode' => $airMode ?? ['id' => 0, 'name' => 'Air Transport'],
+                            'transportKind' => 'air',
+                        ])
+                    @endforeach
+                </div>
+                <div class="text-center">
+                    <a href="{{ route('transport.air') }}" class="transwide-btn transwide-btn--base">
+                        <span class="transwide-btn__text transwide-btn__text--1">View All Air Options</span>
+                        <span class="transwide-btn__text transwide-btn__text--2">View All Air Options</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        @endif
+
         <section class="services-one section-space-top">
             <div class="container">
                 <div class="services-one__carousel transwide-owl__carousel transwide-owl__carousel--basic-nav owl-carousel owl-theme" data-owl-options='{
@@ -1919,3 +2010,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+@if(!empty($featuredVehicles) || !empty($featuredRail) || !empty($featuredAir))
+<script src="{{ asset('/assets/js/vehicle-catalog.js') }}?v=20261202a"></script>
+@endif

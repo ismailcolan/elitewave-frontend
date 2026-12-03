@@ -30,7 +30,7 @@ class TrackingController extends Controller
 
         $endpoint = config('tracking.endpoint');
         if (!is_string($endpoint) || $endpoint === '') {
-            $endpoint = 'https://elitewave360.in/web/track_consignment-api.php';
+            $endpoint = 'https://elitewave360.in/admin/track_consignment-api.php';
         }
         $ch = curl_init($endpoint);
         curl_setopt_array($ch, [

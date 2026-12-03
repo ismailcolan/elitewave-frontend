@@ -352,10 +352,10 @@ class ChatController extends Controller
                 },
             ],
             'company_name' => 'nullable|string|max:255',
-            'origin_city_id' => 'required|integer|min:1',
-            'origin_text' => 'required|string|max:255',
-            'destination_city_id' => 'required|integer|min:1',
-            'destination_text' => 'required|string|max:255',
+            'origin_city_id' => 'nullable|integer|min:0',
+            'origin_text' => 'nullable|string|max:255',
+            'destination_city_id' => 'nullable|integer|min:0',
+            'destination_text' => 'nullable|string|max:255',
             'transhipment_type' => 'required|in:single_location,multiple_location',
             'locations' => 'nullable|array|max:12',
             'locations.*.city_id' => 'required_with:locations|integer|min:1',
@@ -363,7 +363,44 @@ class ChatController extends Controller
             'mode_id' => 'required|integer|min:1',
             'mode_label' => 'required|string|max:120',
             'weight' => 'required|numeric|min:0.001',
+            'vehicle_type_code' => 'nullable|string|max:20',
+            'vehicle_type_name' => 'nullable|string|max:200',
+            'origin_pin' => 'nullable|string|max:10',
+            'destination_pin' => 'nullable|string|max:10',
+            'package_length' => 'nullable|numeric|min:0',
+            'package_width' => 'nullable|numeric|min:0',
+            'package_height' => 'nullable|numeric|min:0',
+            'package_dim_uom' => 'nullable|string|max:10',
+            'transport_kind' => 'nullable|string|max:20',
+            'catalog_slug' => 'nullable|string|max:80',
         ]);
+
+        $originPin = preg_replace('/\D+/', '', (string) ($data['origin_pin'] ?? ''));
+        $destPin = preg_replace('/\D+/', '', (string) ($data['destination_pin'] ?? ''));
+        $hasPins = strlen($originPin) === 6 && strlen($destPin) === 6;
+        if ($hasPins) {
+            $data['origin_pin'] = $originPin;
+            $data['destination_pin'] = $destPin;
+            if (empty($data['origin_text'])) {
+                $data['origin_text'] = 'PIN ' . $originPin;
+            }
+            if (empty($data['destination_text'])) {
+                $data['destination_text'] = 'PIN ' . $destPin;
+            }
+            $data['origin_city_id'] = (int) ($data['origin_city_id'] ?? 0);
+            $data['destination_city_id'] = (int) ($data['destination_city_id'] ?? 0);
+        } else {
+            unset($data['origin_pin'], $data['destination_pin']);
+            $request->validate([
+                'origin_city_id' => 'required|integer|min:1',
+                'origin_text' => 'required|string|max:255',
+                'destination_city_id' => 'required|integer|min:1',
+                'destination_text' => 'required|string|max:255',
+            ]);
+            $data = array_merge($data, $request->only([
+                'origin_city_id', 'origin_text', 'destination_city_id', 'destination_text',
+            ]));
+        }
 
         $existing = ChatSubmission::where('client_token', $data['client_token'])->first();
         if ($existing && $existing->status === 'success' && $existing->type === 'quote_request') {

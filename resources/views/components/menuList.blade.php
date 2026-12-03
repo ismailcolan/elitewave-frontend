@@ -13,7 +13,9 @@
         <li class="dropdown">
             <a href="{{ url("services") }}">Services</a>
             <ul>
-                
+                <li><a href="{{ route('transport.road') }}">Road Transport</a></li>
+                <li><a href="{{ route('transport.rail') }}">Rail Transport</a></li>
+                <li><a href="{{ route('transport.air') }}">Air Transport</a></li>
                 <li><a href="{{ url("service-d-safety-reliable") }}">Safety & Reliable Service</a></li>
                 <li><a href="{{ url("service-d-real-time-tracking") }}">Real Time Tracking System</a></li>
                 <li><a href="{{ url("service-d-on-time-delivery") }}">On-Time Delivery Service</a></li>
@@ -162,7 +164,7 @@
             <a href="{{ url("contact") }}">Contact</a>
         </li>
         <li class="menu-login">
-            <a href="https://elitewave360.in/web/">Login</a>
+            <a href="https://elitewave360.in/admin/">Login</a>
         </li>
 
     </ul>

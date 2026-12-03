@@ -10,6 +10,7 @@
     data-log="{{ route('chat.log') }}"
     data-track-verify="{{ route('chat.track.verify') }}"
     data-quote-request="{{ route('chat.quote-request') }}"
+    data-vehicles-suggest="{{ route('vehicles.suggest') }}"
     data-contact-url="{{ route('contact') }}"
     data-csrf="{{ csrf_token() }}"
 >

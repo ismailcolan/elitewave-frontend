@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PagesController;
+use App\Http\Controllers\VehicleCatalogController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Mail;
 
@@ -22,6 +23,12 @@ Route::post('/chat/enquiry', [App\Http\Controllers\ChatController::class, 'enqui
 Route::post('/chat/log', [App\Http\Controllers\ChatController::class, 'logQa'])->name('chat.log');
 Route::post('/chat/track-verify', [App\Http\Controllers\ChatController::class, 'trackVerify'])->name('chat.track.verify');
 Route::post('/chat/quote-request', [App\Http\Controllers\ChatController::class, 'quoteRequest'])->name('chat.quote-request');
+
+Route::get('/road-transport', [VehicleCatalogController::class, 'roadPage'])->name('transport.road');
+Route::get('/rail-transport', [VehicleCatalogController::class, 'railPage'])->name('transport.rail');
+Route::get('/air-transport', [VehicleCatalogController::class, 'airPage'])->name('transport.air');
+Route::get('/vehicles/catalog', [VehicleCatalogController::class, 'catalog'])->name('vehicles.catalog');
+Route::post('/vehicles/suggest', [VehicleCatalogController::class, 'suggest'])->name('vehicles.suggest');
 
 // Pages routes
 Route::get('/{page}', [PagesController::class, 'show'])->name('page.show');

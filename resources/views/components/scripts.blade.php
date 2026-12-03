@@ -20,10 +20,12 @@
 
     @stack('scripts')
 
-    <link rel="stylesheet" href="{{ asset('/assets/css/chatbot.css') }}?v=20261119t">
+    <link rel="stylesheet" href="{{ asset('/assets/css/chatbot.css') }}?v=20261202c">
     <x-chatbot />
-    <script src="{{ asset('/assets/js/chatbot.js') }}?v=20261119t"></script>
-    <script src="{{ asset('/assets/js/chatbot-quote-form.js') }}?v=20261119o"></script>
+    <script src="{{ asset('/assets/js/chatbot.js') }}?v=20261202c"></script>
+    <script src="{{ asset('/assets/js/chatbot-quote-form.js') }}?v=20261202c"></script>
+    <script src="{{ asset('/assets/js/chatbot-help-choose.js') }}?v=20261201"></script>
+    @stack('scripts')
 
 
 
